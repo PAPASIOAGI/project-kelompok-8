@@ -5,170 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>LKPD - Travel Budaya</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-  <style>
-    body {
-      padding-bottom: 100px;
-    }
-    .bottom-navbar {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: #ffffff;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-      padding: 10px 30px;
-      z-index: 1050;
-    }
-    .bottom-navbar a {
-      margin: 0 15px;
-      font-weight: 500;
-      color: #0d6efd;
-      text-decoration: none;
-    }
-    .bottom-navbar a:hover {
-      text-decoration: underline;
-    }
-    #sidebar {
-      position: fixed;
-      left: 0;
-      top: 0;
-      height: 100vh;
-      transform: translateX(-100%);
-      transition: transform 0.3s;
-      z-index: 1000;
-    }
-    #sidebar.show {
-      transform: translateX(0);
-    }
-    .main-content-blur {
-      filter: blur(2px);
-      pointer-events: none;
-    }
-    @media (max-width: 768px) {
-      #sidebar {
-        min-width: 70vw;
-      }
-    }
-    body {
-      padding-left: 0 !important;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/style.css"/>
 </head>
 <body style="overflow-x:hidden;">
-  <div class="d-flex flex-column flex-md-row">
-    <!-- Sidebar -->
-   <nav id="sidebar" class="bg-light border-end p-3 shadow-sm" style="min-width:250px;">
-      <div class="d-flex align-items-center mb-3">
-        <span class="fw-bold fs-5" style="color:#00d5f3;">ARUZ</span>
+  <div class="app-layout d-flex flex-column flex-md-row">
+    <nav id="sidebar" class="sidebar bg-light border-end p-3 shadow-sm">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo">ARUZ</span>
       </div>
-      <ul class="nav flex-column">
-        <li class="nav-item">
-          <a href="MAIN.HTML" class="nav-link fw-semibold">Beranda</a>
+      <ul class="sidebar__nav nav flex-column">
+        <li class="sidebar__nav-item">
+          <a href="MAIN.HTML" class="sidebar__nav-link fw-semibold">Beranda</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link fw-semibold" data-bs-toggle="collapse" href="#menuDaerah" role="button" aria-expanded="true">Eksplorasi Daerah</a>
-          <div class="collapse show ps-3" id="menuDaerah">
-            <a href="dki.jakarta.html" class="nav-link">DKI Jakarta</a>
-            <a href="jawa barat.html" class="nav-link">Jawa Barat</a>
-            <a href="MUSEUM INDONESIA.HTML" class="nav-link">Museum Indonesia</a>
-            <a href="Perilaku Ekonomi.html" class="nav-link">Perilaku Ekonomi</a>
-          </div>
+        <li class="sidebar__nav-item">
+          <a class="sidebar__nav-link fw-semibold sidebar__nav-link--parent" data-bs-toggle="collapse" href="#menuDaerah" role="button" aria-expanded="true">Eksplorasi Daerah</a>
+          <ul class="sidebar__submenu collapse show" id="menuDaerah">
+            <li><a href="dki.jakarta.html" class="sidebar__submenu-link">DKI Jakarta</a></li>
+            <li><a href="jawa barat.html" class="sidebar__submenu-link">Jawa Barat</a></li>
+            <li><a href="MUSEUM INDONESIA.HTML" class="sidebar__submenu-link">Museum Indonesia</a></li>
+            <li><a href="Perilaku Ekonomi.html" class="sidebar__submenu-link">Perilaku Ekonomi</a></li>
+          </ul>
         </li>
-        
-        </li>
-        <li class="nav-item">
-          <a href="LKPD.HTML" class="nav-link fw-semibold">LKPD</a>
+        <li class="sidebar__nav-item">
+          <a href="LKPD.HTML" class="sidebar__nav-link fw-semibold">LKPD</a>
         </li>
       </ul>
     </nav>
 
-    <!-- Konten Utama -->
-    <main class="flex-grow-1 p-4">
+    <main class="main-content flex-grow-1 p-4">
       <section class="text-center mb-5">
-        <h1 class="display-5 fw-bold">LKPD</h1>
+        <h1 class="display-5 fw-bold mb-3">LKPD</h1>
         <p class="lead">Lembar Kerja Peserta Didik yang berkaitan dengan eksplorasi budaya Indonesia.</p>
       </section>
 
-      <!-- Kartu Navigasi -->
-      <div class="row g-4 mb-5 text-center">
-        <div class="col-md-4">
+      <div class="grid grid--4 g-4 mb-5 text-center">
+        <div class="col animate-on-scroll animate-delay-1">
           <div class="card h-100 shadow-sm">
-            <div class="card-body">
-              <h5 class="card-title">Penyelesaian</h5>
-              <p class="card-text">Lihat hasil eksplorasi budaya kelompok kamu.</p>
+            <div class="card-body p-4">
+              <h5 class="card-title mb-3">Penyelesaian</h5>
+              <p class="card-text mb-3">Lihat hasil eksplorasi budaya kelompok kamu.</p>
               <a href="penyelesaian.html" class="btn btn-info">Lihat</a>
             </div>
           </div>
         </div>
-        <div class="col-md-4">
+        <div class="col animate-on-scroll animate-delay-2">
           <div class="card h-100 shadow-sm">
-            <div class="card-body">
-              <h5 class="card-title">Poster</h5>
-              <p class="card-text">Poster kreatif hasil observasi budaya daerah.</p>
+            <div class="card-body p-4">
+              <h5 class="card-title mb-3">Poster</h5>
+              <p class="card-text mb-3">Poster kreatif hasil observasi budaya daerah.</p>
               <a href="Poster.html" class="btn btn-info">Lihat</a>
             </div>
           </div>
         </div>
-        <div class="col-md-4">
+        <div class="col animate-on-scroll animate-delay-3">
           <div class="card h-100 shadow-sm">
-            <div class="card-body">
-              <h5 class="card-title">Dokumentasi</h5>
-              <p class="card-text">Kumpulan foto kegiatan eksplorasi budaya.</p>
+            <div class="card-body p-4">
+              <h5 class="card-title mb-3">Dokumentasi</h5>
+              <p class="card-text mb-3">Kumpulan foto kegiatan eksplorasi budaya.</p>
               <a href="dokumentasi.html" class="btn btn-info">Lihat</a>
             </div>
           </div>
         </div>
-        <div class="col-md-4">
+        <div class="col animate-on-scroll animate-delay-4">
           <div class="card h-100 shadow-sm">
-            <div class="card-body">
-              <h5 class="card-title">Informatika</h5>
-              <p class="card-text">Validasi data dari observasi di anjungan tersebut</p>
+            <div class="card-body p-4">
+              <h5 class="card-title mb-3">Informatika</h5>
+              <p class="card-text mb-3">Validasi data dari observasi di anjungan tersebut.</p>
               <a href="Informatika.html" class="btn btn-info">Lihat</a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Navbar Bawah Tengah -->
-      <div class="bottom-navbar d-flex justify-content-center align-items-center">
-        <a href="penyelesaian.html">Penyelesaian</a>
-        <a href="Informatika.html">Informatika</a>
-        <a href="poster.html">Poster</a>
-        <a href="dokumentasi.html">Dokumentasi</a>
-      </div>
+      <nav class="bottom-navbar" aria-label="Navigasi cepat LKPD">
+        <a href="penyelesaian.html" class="bottom-navbar__link">Penyelesaian</a>
+        <a href="Informatika.html" class="bottom-navbar__link">Informatika</a>
+        <a href="Poster.html" class="bottom-navbar__link">Poster</a>
+        <a href="dokumentasi.html" class="bottom-navbar__link">Dokumentasi</a>
+      </nav>
 
-      <footer class="text-center py-4 border-top mt-5">
+      <footer class="footer">
         <p class="mb-0">&copy; 2025 Travel Budaya | Kelompok 8</p>
       </footer>
     </main>
   </div>
 
-  <!-- Tanda Sidebar -->
-<div id="sidebar-indicator"
-     style="position:fixed;top:50%;left:0;transform:translateY(-50%);z-index:1040;pointer-events:none;">
-  <div style="width:10px;height:48px;background:linear-gradient(180deg,#00d5f3 80%,#fff0 100%);border-radius:0 8px 8px 0;box-shadow:1px 0 6px #00d5f355;"></div>
-  <div style="margin-left:2px;margin-top:2px;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:10px solid #00d5f3;"></div>
-</div>
+  <div id="sidebar-indicator" class="sidebar-indicator">
+    <div class="sidebar-indicator__bar"></div>
+    <div class="sidebar-indicator__arrow"></div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    const sidebar = document.getElementById('sidebar');
-    const mainContent = document.querySelector('main');
-    sidebar.addEventListener('mouseenter', () => {
-      sidebar.classList.add('show');
-      if(mainContent) mainContent.classList.add('main-content-blur');
-    });
-    sidebar.addEventListener('mouseleave', () => {
-      sidebar.classList.remove('show');
-      if(mainContent) mainContent.classList.remove('main-content-blur');
-    });
-    document.addEventListener('mousemove', function(e) {
-      if (e.clientX < 30) {
-        sidebar.classList.add('show');
-        if(mainContent) mainContent.classList.add('main-content-blur');
-      }
-    });
-  </script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
